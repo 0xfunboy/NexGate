@@ -6,16 +6,22 @@
 
 </div>
 
-# NEXUS CONTROL
+# NexGate
 
-NEXUS CONTROL is a local Playwright-driven gateway that operates consumer LLM web frontends such as ChatGPT, Claude, Gemini, and Grok, then exposes them through:
+NexGate is a local Playwright gateway for ChatGPT, Claude, Gemini and Grok.
+Its **NEXUS CONTROL** dashboard lets you send one prompt to several providers
+and compare replies as they arrive. The [gateway](src/gateway.ts) drives
+the signed-in browser sessions and reads each response from the web page.
 
-- a browser-based control dashboard
-- per-provider streaming endpoints
-- OpenAI-compatible chat endpoints
-- Ollama-compatible generate/chat endpoints
+| Client | Route | Use |
+| --- | --- | --- |
+| Browser dashboard | [Compare View](#dashboard) | Compare providers and inspect session status |
+| Custom client | `POST /compare/stream` | Read parallel responses as newline-delimited JSON |
+| OpenAI-compatible client | `POST /v1/chat/completions` | Send a chat request to one provider |
+| Ollama-compatible client | `POST /api/chat` or `POST /api/generate` | Send messages or a plain prompt |
 
-The project is designed for cases where you want to reuse real logged-in browser sessions instead of official APIs.
+The gateway runs locally. Prompts still go to the selected providers through
+their websites, so availability depends on each account and the current web UI.
 
 ## What It Does
 
